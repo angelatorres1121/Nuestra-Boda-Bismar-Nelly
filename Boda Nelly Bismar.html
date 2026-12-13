@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Bismar & Nelly — Nuestra Boda</title>
+
+  <!-- 🖼️ WHATSAPP / REDES SOCIALES -->
+  <meta property="og:title" content="Boda Bismar & Nelly | 13 de Marzo, 2027" />
+  <meta property="og:description" content="Con la bendición de Dios, te invitamos a celebrar el inicio de nuestra vida juntos. Toca para abrir tu invitación." />
+  <meta property="og:image" content="https://TU-SITIO.netlify.app/polaroid-1.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-bg: #07224f;
+      --navy: #0a2554;
+      --navy-dark: #061838;
+      --navy-soft: #1b3e7a;
+      --ivory: #f4f2ec;
+      --paper: #ffffff;
+      --gold: #c8a86b;
+      --gold-light: #e4cfa3;
+      --hydrangea: #6d8db3;
+      --text: #2a3140;
+      --muted: #5a6578;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--ivory);
+      background-image:
+        linear-gradient(rgba(244, 242, 236, 0.72), rgba(244, 242, 236, 0.82)),
+        url('fondo-castillo.jpeg');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    body.locked { overflow: hidden; height: 100vh; }
+
+    /* ===================================================================== */
+    /* ✉️ MINI PORTADA DE APERTURA                                           */
+    /* ===================================================================== */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #0c2f6b 0%, var(--navy-bg) 55%, #041536 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+      overflow: hidden;
+    }
+
+    #envelope-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    #particles-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+    .intro-wrapper { position: relative; z-index: 2; width: 100%; max-width: 540px; }
+
+    .floral-burst {
+      position: absolute; top: 50%; width: 220px; height: auto; opacity: 0;
+      pointer-events: none; filter: blur(5px); z-index: 1;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    }
+    .floral-burst.left { left: -20px; transform: translateY(-50%) scale(0.85) scaleX(-1); }
+    .floral-burst.right { right: -20px; transform: translateY(-50%) scale(0.85); }
+    #envelope-screen.opening .floral-burst.left { opacity: 0.75; transform: translateY(-50%) translateX(-75px) scale(1.25) scaleX(-1); }
+    #envelope-screen.opening .floral-burst.right { opacity: 0.75; transform: translateY(-50%) translateX(75px) scale(1.25); }
+
+    .intro-card {
+      position: relative; z-index: 2; width: 100%; background: var(--ivory);
+      border-radius: 8px; padding: 36px 76px 38px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); overflow: hidden;
+      transition: transform 0.85s ease, opacity 0.85s ease;
+    }
+    #envelope-screen.opening .intro-card { transform: scale(1.04); opacity: 0; }
+
+    .floral-img {
+      position: absolute; top: 8px; width: 155px; height: auto; pointer-events: none;
+      transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+    .floral-img.left { left: -12px; transform: scaleX(-1); }
+    .floral-img.right { right: -12px; }
+    #envelope-screen.opening .floral-img.left { transform: scaleX(-1) translateX(25px) scale(1.1); opacity: 0.3; }
+    #envelope-screen.opening .floral-img.right { transform: translateX(25px) scale(1.1); opacity: 0.3; }
+
+    .heart-wrap { position: relative; width: 50px; height: 50px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; }
+    .intro-heart-badge {
+      position: relative; z-index: 2; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--navy-dark); color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; box-shadow: 0 4px 12px rgba(7, 25, 58, 0.25); transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .heart-ripple { position: absolute; inset: 0; border-radius: 50%; border: 6px solid rgba(14, 42, 92, 0.28); transform: scale(0.8); opacity: 0; pointer-events: none; }
+    #envelope-screen.opening .intro-heart-badge { transform: scale(0.3); opacity: 0; }
+    #envelope-screen.opening .heart-ripple { animation: rippleBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes rippleBurst { 0% { transform: scale(0.9); opacity: 0.85; border-width: 8px; } 100% { transform: scale(3.4); opacity: 0; border-width: 2px; } }
+
+    .intro-names { font-family: 'Great Vibes', cursive; color: var(--navy-dark); line-height: 1.05; margin-bottom: 14px; position: relative; z-index: 3; }
+    .intro-names .name-line { display: block; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 400; }
+    .intro-names .amp-line { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin: -2px 0 4px; color: var(--gold); }
+
+    .intro-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 14px; width: 110px; position: relative; z-index: 3; }
+    .intro-divider span.line { flex: 1; height: 1px; background: rgba(14, 42, 92, 0.35); }
+    .intro-divider span.mini-heart { color: #6b7b95; font-size: 0.7rem; }
+    .intro-date { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--navy-soft); margin-bottom: 8px; position: relative; z-index: 3; }
+    .intro-text { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--navy-dark); margin-bottom: 6px; position: relative; z-index: 3; }
+    .intro-guest { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 20px; min-height: 24px; position: relative; z-index: 3; }
+
+    .open-btn {
+      position: relative; z-index: 3; overflow: hidden; display: inline-block;
+      background: linear-gradient(180deg, #163772 0%, #091e46 100%);
+      color: #fff; border: none; border-radius: 999px; padding: 12px 42px;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.18rem; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(7, 25, 58, 0.35); transition: transform 0.2s ease;
+    }
+    .open-btn::after {
+      content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-20deg); animation: btnShimmer 3s infinite;
+    }
+    @keyframes btnShimmer { 0%, 60% { left: -100%; } 100% { left: 160%; } }
+    .open-btn:hover { transform: translateY(-2px); }
+
+    /* ===================================================================== */
+    /* 🎵 BOTÓN DE MÚSICA                                                    */
+    /* ===================================================================== */
+    #music-btn {
+      position: fixed; bottom: 18px; right: 18px; z-index: 900;
+      width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--gold);
+      background: var(--navy-dark); color: #fff; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(7, 25, 58, 0.4);
+      display: flex; align-items: center; justify-content: center; gap: 3px;
+    }
+    .eq-bar { width: 3px; height: 8px; background: var(--gold-light); border-radius: 3px; }
+    #music-btn.playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s infinite ease-in-out alternate; }
+    #music-btn.playing .eq-bar:nth-child(2) { animation: eqBounce 0.5s infinite ease-in-out alternate 0.15s; }
+    #music-btn.playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s infinite ease-in-out alternate 0.3s; }
+    #music-btn.playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s infinite ease-in-out alternate 0.1s; }
+    @keyframes eqBounce { 0% { height: 6px; } 100% { height: 22px; } }
+
+    /* ================= CONTENEDORES ================= */
+    .container { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+    section { padding: 44px 0; overflow: hidden; }
+
+    .section-caps {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--navy-dark);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* ===================================================================== */
+    /* 💌 PORTADA CON SOBRE AZUL + 2 POLAROID + HORTENSIAS FLOTANDO          */
+    /* ===================================================================== */
+    .hero-envelope-section { padding: 42px 18px 28px; text-align: center; overflow: hidden; }
+
+    .top-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 32px;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: 0 auto 22px;
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .env-floral { position: absolute; width: 120px; height: auto; pointer-events: none; }
+    .env-floral.left { left: -36px; top: 75px; transform: scaleX(-1) rotate(-10deg); z-index: 1; }
+    .env-floral.right { right: -36px; bottom: -10px; transform: rotate(8deg); z-index: 5; }
+
+    .hero-polaroid {
+      position: absolute; width: 160px; background: #fff;
+      padding: 8px 8px 24px; box-shadow: 0 12px 28px rgba(7, 25, 58, 0.22); border-radius: 3px;
+    }
+    .hero-polaroid img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .hero-polaroid.p1 { top: 4px; left: 22px; z-index: 2; transform: rotate(-9deg); animation: swayLeft 6s ease-in-out infinite; }
+    .hero-polaroid.p2 { top: 44px; right: 16px; z-index: 3; transform: rotate(12deg); animation: swayRight 6.5s ease-in-out infinite; }
+
+    @keyframes swayLeft { 0%, 100% { transform: rotate(-9deg) translateY(0); } 50% { transform: rotate(-6deg) translateY(-6px); } }
+    @keyframes swayRight { 0%, 100% { transform: rotate(12deg) translateY(0); } 50% { transform: rotate(9deg) translateY(-5px); } }
+
+    .navy-envelope-front {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      width: 260px; height: 132px; background: var(--navy-dark); border-radius: 4px; z-index: 4;
+      box-shadow: 0 16px 32px rgba(6, 24, 56, 0.35);
+      clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .gold-wax-seal {
+      position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%); z-index: 6;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f0d799, #c49645 70%, #8e6622 100%);
+      color: #6b4910; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 0 0 3px rgba(255, 255, 255, 0.25);
+    }
+
+    .couple-hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.2rem, 11vw, 4.8rem);
+      font-weight: 400;
+      color: var(--navy-dark);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .guest-pill {
+      display: inline-block;
+      max-width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(200, 168, 107, 0.6);
+      border-radius: 12px;
+      padding: 12px 22px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 20px rgba(7, 25, 58, 0.08);
+    }
+    .guest-pill-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--navy-dark); }
+    .guest-pill-spots { font-size: 0.86rem; color: var(--navy-soft); }
+
+    /* ===================================================================== */
+    /* 🟦 TARJETAS AZUL MARINO FLOTANTES CON HORTENSIAS A LOS LADOS          */
+    /* ===================================================================== */
+    .navy-card-wrap { position: relative; max-width: 560px; margin: 16px auto; }
+
+    .navy-card {
+      position: relative; z-index: 2;
+      background: linear-gradient(180deg, #092350 0%, #051636 100%);
+      color: #fff; border-radius: 12px; padding: 44px 28px; text-align: center;
+      box-shadow: 0 22px 50px rgba(6, 24, 56, 0.32);
+    }
+
+    .card-floral { position: absolute; width: 145px; height: auto; pointer-events: none; z-index: 3; }
+    .card-floral.fl-left { left: -60px; bottom: 40px; transform: scaleX(-1); }
+    .card-floral.fl-right { right: -60px; top: 140px; }
+    .card-floral.fl-left-mid { left: -60px; top: 160px; transform: scaleX(-1); }
+    .card-floral.fl-right-bot { right: -55px; bottom: -16px; }
+
+    .nc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; color: #fff; }
+    .nc-subtitle { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: #dce5f4; margin-bottom: 16px; }
+    .nc-fullname { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.65rem, 5.5vw, 2.25rem); font-weight: 500; color: #fff; line-height: 1.25; }
+    .nc-amp { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold-light); margin: 6px 0; }
+    .nc-block { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .nc-block-label { font-size: 0.76rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+    .nc-place { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; margin-bottom: 10px; }
+    .nc-date-row { display: inline-flex; align-items: center; gap: 14px; margin-top: 6px; }
+    .nc-day-big { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 600; line-height: 1; }
+    .nc-date-sep { width: 1px; height: 34px; background: rgba(255, 255, 255, 0.4); }
+    .nc-month-year { text-align: left; font-size: 0.84rem; letter-spacing: 2px; text-transform: uppercase; line-height: 1.4; }
+
+    /* ===================================================================== */
+    /* 📸 GALERÍA EN CARRUSEL 3D (6 FOTOS + SWIPE EN CELULAR)                */
+    /* ===================================================================== */
+    .carousel-wrapper { position: relative; max-width: 680px; margin: 0 auto; padding: 8px 0 22px; }
+    .carousel-stage { position: relative; height: 350px; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: pan-y; }
+    .carousel-slide {
+      position: absolute; width: 235px; height: 320px; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 16px 36px rgba(6, 24, 56, 0.25);
+      transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.55s ease, filter 0.55s ease; cursor: pointer;
+    }
+    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .carousel-btn {
+      position: absolute; top: 46%; transform: translateY(-50%); z-index: 20;
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(10, 37, 84, 0.25);
+      background: rgba(255, 255, 255, 0.92); color: var(--navy-dark); font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .carousel-btn.prev { left: 6px; }
+    .carousel-btn.next { right: 6px; }
+    .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 99px; background: rgba(10, 37, 84, 0.25); border: none; cursor: pointer; transition: width 0.3s ease, background 0.3s ease; }
+    .carousel-dot.active { width: 24px; background: var(--navy-dark); }
+
+    /* ===================================================================== */
+    /* ⏳ CUENTA REGRESIVA GRANDE + CALENDARIO MARFIL                        */
+    /* ===================================================================== */
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 440px; margin: 24px auto 28px; }
+    .count-box { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(200, 168, 107, 0.45); border-radius: 10px; padding: 14px 4px; }
+    .count-num { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.85rem, 6.5vw, 2.7rem); font-weight: 700; color: var(--gold-light); line-height: 1; }
+    .count-label { font-size: 0.62rem; letter-spacing: 1.2px; text-transform: uppercase; margin-top: 5px; color: #dbe4f3; }
+
+    .calendar-card { max-width: 330px; margin: 0 auto 20px; background: var(--ivory); color: var(--navy-dark); border-radius: 12px; padding: 20px 16px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); }
+    .calendar-header { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--navy-dark); margin-bottom: 10px; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 0.82rem; }
+    .cal-day-name { font-weight: 600; color: var(--navy-soft); font-size: 0.7rem; padding-bottom: 6px; border-bottom: 1px solid rgba(10, 37, 84, 0.2); margin-bottom: 4px; }
+    .cal-day { padding: 5px 0; }
+    .cal-day.wedding-day { background: var(--navy-dark); color: #fff; font-weight: 700; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold); }
+    .add-cal-link { display: inline-block; color: #fff; text-decoration: underline; text-underline-offset: 5px; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; margin-top: 4px; }
+
+    /* ================= LUGAR & ITINERARIO ================= */
+    .card-box { background: rgba(255, 255, 255, 0.94); border-radius: 14px; padding: 28px 20px; box-shadow: 0 10px 30px rgba(14, 42, 92, 0.08); border: 1px solid rgba(14, 42, 92, 0.08); text-align: center; max-width: 560px; margin: 0 auto; }
+    .place-name { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; color: var(--navy); font-weight: 700; margin-bottom: 6px; }
+    .place-address { color: var(--muted); margin-bottom: 20px; font-size: 0.92rem; }
+    .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn-primary, .btn-outline { display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-size: 0.8rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; transition: all 0.2s ease; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-soft); }
+    .btn-outline { border: 1.5px solid var(--navy); color: var(--navy); }
+    .btn-outline:hover { background: var(--navy); color: #fff; }
+
+    .timeline { position: relative; max-width: 540px; margin: 0 auto; padding-left: 26px; border-left: 2px solid var(--gold); }
+    .timeline-item { position: relative; margin-bottom: 18px; background: rgba(255, 255, 255, 0.94); padding: 16px 18px; border-radius: 12px; box-shadow: 0 6px 20px rgba(14, 42, 92, 0.06); }
+    .timeline-item::before { content: ""; position: absolute; left: -35px; top: 20px; width: 14px; height: 14px; border-radius: 50%; background: var(--navy); border: 3px solid var(--gold); }
+    .timeline-time { font-size: 0.76rem; font-weight: 600; letter-spacing: 1.4px; color: var(--gold); text-transform: uppercase; margin-bottom: 3px; }
+    .timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .timeline-desc { font-size: 0.85rem; color: var(--muted); }
+
+    /* ===================================================================== */
+    /* 🎁 CAJA DE REGALOS (7 MINI REGALOS) + VENTANA EMERGENTE DE LUJO       */
+    /* ===================================================================== */
+    .gift-section { text-align: center; padding: 50px 0 60px; }
+    .gift-stage { position: relative; width: 320px; max-width: 100%; height: 290px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
+    .main-gift-box { position: relative; z-index: 3; width: 205px; height: auto; filter: drop-shadow(0 16px 24px rgba(7, 25, 58, 0.25)); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .gift-stage:hover .main-gift-box { transform: scale(1.06) rotate(-2deg); }
+
+    .mini-gift { position: absolute; z-index: 4; pointer-events: none; filter: drop-shadow(0 8px 12px rgba(7, 25, 58, 0.2)); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .m1 { top: 12px; left: 14px; width: 50px; transform: rotate(-14deg); }
+    .m2 { top: 115px; left: 8px; width: 40px; transform: rotate(-8deg); }
+    .m3 { bottom: 16px; left: 18px; width: 54px; transform: rotate(-6deg); }
+    .m4 { bottom: 26px; left: 68px; width: 36px; transform: rotate(8deg); z-index: 5; }
+    .m5 { bottom: 14px; right: 42px; width: 52px; transform: rotate(10deg); z-index: 5; }
+    .m6 { top: 118px; right: 10px; width: 42px; transform: rotate(12deg); }
+    .m7 { top: 10px; right: 16px; width: 50px; transform: rotate(16deg); }
+
+    .gift-stage:hover .m1 { transform: translate(-12px, -14px) rotate(-26deg) scale(1.12); }
+    .gift-stage:hover .m2 { transform: translate(-14px, 0px) rotate(-18deg) scale(1.1); }
+    .gift-stage:hover .m3 { transform: translate(-10px, 12px) rotate(-16deg) scale(1.1); }
+    .gift-stage:hover .m4 { transform: translate(-6px, 14px) rotate(18deg) scale(1.12); }
+    .gift-stage:hover .m5 { transform: translate(10px, 12px) rotate(22deg) scale(1.12); }
+    .gift-stage:hover .m6 { transform: translate(14px, -4px) rotate(24deg) scale(1.1); }
+    .gift-stage:hover .m7 { transform: translate(12px, -16px) rotate(28deg) scale(1.12); }
+
+    .sparkle { position: absolute; color: var(--gold); font-size: 1.2rem; z-index: 2; pointer-events: none; animation: twinkle 2.4s infinite ease-in-out; }
+    .sp-1 { top: 76px; left: 30px; }
+    .sp-2 { top: 80px; right: 26px; animation-delay: 0.9s; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+
+    .confetti-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 6; }
+    .confetti-piece { position: absolute; left: 50%; top: 42%; width: 9px; height: 15px; border-radius: 3px; opacity: 0; animation: confettiPop 0.95s ease-out forwards; }
+    @keyframes confettiPop { 0% { transform: translate(-50%, -50%) scale(0.5) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot)); opacity: 0; } }
+
+    .gift-tap-hint { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .gift-phrase { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--navy-dark); max-width: 480px; margin: 0 auto; }
+
+    /* Modal de Lujo */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 9998; background: rgba(6, 24, 56, 0.72); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 14px; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+
+    .gift-modal {
+      width: 100%; max-width: 700px; max-height: 90vh;
+      background: var(--ivory); border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(200, 168, 107, 0.55);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
+      transform: scale(0.94); transition: transform 0.3s ease;
+      display: flex; flex-direction: column;
+    }
+    .modal-backdrop.open .gift-modal { transform: scale(1); }
+
+    .modal-header {
+      background: linear-gradient(135deg, #0b2659 0%, #051636 100%);
+      color: #fff; padding: 22px 24px 18px; position: relative; text-align: center;
+      border-bottom: 2px solid var(--gold);
+    }
+    .modal-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; }
+    .modal-header p { font-size: 0.8rem; color: var(--gold-light); }
+
+    .modal-close {
+      position: absolute; right: 14px; top: 14px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14); border: none; color: #fff;
+      font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .modal-body { padding: 20px; overflow-y: auto; }
+    .banks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 18px; }
+
+    .bank-card {
+      background: var(--paper); border: 1px solid rgba(200, 168, 107, 0.38);
+      border-radius: 14px; padding: 16px; text-align: left;
+      box-shadow: 0 8px 22px rgba(6, 24, 56, 0.06);
+    }
+
+    .bank-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .bank-badge { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.76rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .badge-bac { background: linear-gradient(135deg, #c8102e, #8f0b20); }
+    .badge-atl { background: linear-gradient(135deg, #b91c1c, #1e3a8a); }
+    .badge-occ { background: linear-gradient(135deg, #166534, #0f4423); }
+    .badge-fic { background: linear-gradient(135deg, #0284c7, #0c4a6e); }
+
+    .bank-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy-dark); line-height: 1.1; }
+    .bank-type { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .bank-holder { font-size: 0.84rem; color: var(--text); margin-bottom: 10px; }
+
+    .account-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--ivory); border: 1px dashed rgba(10, 37, 84, 0.25); border-radius: 10px; padding: 8px 10px; }
+    .account-num { font-size: 0.84rem; font-weight: 600; color: var(--navy-dark); }
+    .copy-btn { background: var(--navy-dark); border: none; color: #fff; padding: 6px 11px; border-radius: 8px; font-size: 0.72rem; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+    .copy-btn:hover { background: var(--gold); color: var(--navy-dark); }
+
+    .chest-note { background: linear-gradient(135deg, rgba(200, 168, 107, 0.14), rgba(10, 37, 84, 0.05)); border: 1px solid rgba(200, 168, 107, 0.55); border-radius: 14px; padding: 14px 16px; font-size: 0.86rem; color: var(--navy-dark); text-align: center; }
+
+    /* ================= CONFIRMACIÓN (RSVP) ================= */
+    .rsvp-card { background: rgba(255, 255, 255, 0.96); color: var(--text); border-radius: 14px; padding: 28px 20px; max-width: 560px; margin: 0 auto; box-shadow: 0 18px 45px rgba(6, 24, 56, 0.14); border: 1px solid rgba(200, 168, 107, 0.55); }
+    .rsvp-deadline { text-align: center; background: rgba(200, 168, 107, 0.16); color: var(--navy); padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .form-control { width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 16px; background: #fff; color: var(--text); }
+    .form-control:focus { outline: none; border-color: var(--navy); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .submit-btn { width: 100%; padding: 15px; border: none; border-radius: 999px; background: var(--navy-dark); color: #fff; font-size: 0.88rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
+    .submit-btn:hover { background: var(--navy-soft); }
+    #rsvp-status { margin-top: 16px; text-align: center; font-weight: 600; font-size: 0.9rem; min-height: 24px; }
+
+    footer { background: var(--navy-dark); color: #cbd5e1; text-align: center; padding: 34px 20px; font-size: 0.84rem; margin-top: 32px; }
+    footer .footer-names { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--gold-light); margin-bottom: 4px; }
+
+    /* ===================================================================== */
+    /* 📱 AJUSTES RESPONSIVE ESPECIALES PARA CELULARES                       */
+    /* ===================================================================== */
+    @media (max-width: 600px) {
+      body { background-attachment: scroll; } /* Evita fallos en iPhone/Safari */
+      .intro-card { padding: 28px 24px 30px; }
+      .floral-img { width: 92px; }
+      .envelope-stage { transform: scale(0.92); }
+      .navy-card { padding: 36px 18px; }
+      .card-floral { width: 88px; }
+      .card-floral.fl-left, .card-floral.fl-left-mid { left: -18px; }
+      .card-floral.fl-right, .card-floral.fl-right-bot { right: -18px; }
+      .carousel-stage { height: 320px; }
+      .carousel-slide { width: 210px; height: 290px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- 🎵 MÚSICA -->
+  <audio id="bg-music" loop><source src="musica.mp3" type="audio/mpeg" /></audio>
+  <button id="music-btn" title="Reproducir / Pausar música" aria-label="Música">
+    <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+  </button>
+
+  <!-- ✉️ 1. MINI PORTADA DE APERTURA -->
+  <div id="envelope-screen">
+    <canvas id="particles-canvas"></canvas>
+    <div class="intro-wrapper">
+      <img src="hortensia.png" alt="" class="floral-burst left" />
+      <img src="hortensia.png" alt="" class="floral-burst right" />
+      <div class="intro-card">
+        <img src="hortensia.png" alt="Hortensias" class="floral-img left" />
+        <img src="hortensia.png" alt="Hortensias" class="floral-img right" />
+        <div class="heart-wrap">
+          <div class="heart-ripple"></div>
+          <div class="intro-heart-badge">♥</div>
+        </div>
+        <h1 class="intro-names">
+          <span class="name-line">Bismar</span>
+          <span class="amp-line">&amp;</span>
+          <span class="name-line">Nelly</span>
+        </h1>
+        <div class="intro-divider"><span class="line"></span><span class="mini-heart">♥</span><span class="line"></span></div>
+        <p class="intro-date">13 de marzo de 2027</p>
+        <p class="intro-text">Les Invitamos Cordialmente</p>
+        <p id="envelope-guest-name" class="intro-guest"></p>
+        <button id="open-envelope-btn" class="open-btn">Abrir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💌 2. PORTADA CON SOBRE AZUL + 2 POLAROID + CASTILLO DE FONDO -->
+  <header class="hero-envelope-section">
+    <p class="top-kicker">NUESTRA BODA</p>
+
+    <div class="envelope-stage">
+      <img src="hortensia.png" alt="" class="env-floral left" />
+      <img src="hortensia.png" alt="" class="env-floral right" />
+
+      <div class="hero-polaroid p1"><img src="polaroid-1.jpg" alt="Bismar y Nelly 1" /></div>
+      <div class="hero-polaroid p2"><img src="polaroid-2.jpg" alt="Bismar y Nelly 2" /></div>
+
+      <div class="navy-envelope-front"></div>
+      <div class="gold-wax-seal">♥</div>
+    </div>
+
+    <h1 class="couple-hero-names">Bismar &amp; Nelly</h1>
+
+    <div class="guest-pill">
+      <div id="hero-guest-name" class="guest-pill-name">Nuestros queridos invitados</div>
+      <div id="hero-guest-spots" class="guest-pill-spots">Será un honor celebrar este día contigo</div>
+    </div>
+  </header>
+
+  <!-- 🟦 3. TARJETA AZUL 1: INFO DE LA CEREMONIA -->
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <div class="navy-card-wrap">
+        <img src="hortensia.png" alt="" class="card-floral fl-left" />
+        <img src="hortensia.png" alt="" class="card-floral fl-right" />
+
+        <div class="navy-card">
+          <h2 class="nc-title">INFO DE LA CEREMONIA</h2>
+          <p class="nc-subtitle">Con inmensa alegría y la bendición de Dios,<br />anunciamos la boda de</p>
+
+          <div class="nc-fullname">Bismar Alvarenga</div>
+          <div class="nc-amp">&amp;</div>
+          <div class="nc-fullname">Nelly Aguilar</div>
+
+          <div class="nc-block">
+            <div class="nc-block-label">Ceremonia Religiosa</div>
+            <div class="nc-place">Roca Jardín — El Zamorano</div>
+            <div style="font-size: 0.76rem; letter-spacing: 1.8px; color: #dbe4f3; margin-bottom: 6px;">LLEGADA 3:00 P. M. • CEREMONIA 3:30 P. M.</div>
+            <div class="nc-date-row">
+              <span class="nc-day-big">13</span>
+              <span class="nc-date-sep"></span>
+              <span class="nc-month-year">MARZO<br />2027</span>
+            </div>
+          </div>
+
+          <div class="nc-block">
+            <div class="nc-block-label">Recepción</div>
+            <div class="nc-place">Roca Jardín — El Zamorano</div>
+            <div style="font-size: 0.76rem; letter-spacing: 1.8px; color: #dbe4f3;">A LAS 5:00 P. M. • SÁBADO</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📸 4. GALERÍA DE FOTOS (CARRUSEL 3D DE 6 FOTOS) -->
+  <section id="galeria">
+    <div class="container">
+      <h2 class="section-caps">GALERÍA DE FOTOS</h2>
+
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev" id="car-prev" aria-label="Anterior">&#10094;</button>
+        <div class="carousel-stage" id="carousel-stage">
+          <div class="carousel-slide"><img src="foto1.jpg" alt="Foto 1" /></div>
+          <div class="carousel-slide"><img src="foto2.jpg" alt="Foto 2" /></div>
+          <div class="carousel-slide"><img src="foto3.jpg" alt="Foto 3" /></div>
+          <div class="carousel-slide"><img src="foto4.jpg" alt="Foto 4" /></div>
+          <div class="carousel-slide"><img src="foto5.jpg" alt="Foto 5" /></div>
+          <div class="carousel-slide"><img src="foto6.jpg" alt="Foto 6" /></div>
+        </div>
+        <button class="carousel-btn next" id="car-next" aria-label="Siguiente">&#10095;</button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🟦 5. TARJETA AZUL 2: INFO DE LA RECEPCIÓN + CUENTA REGRESIVA GRANDE + CALENDARIO -->
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <div class="navy-card-wrap">
+        <img src="hortensia.png" alt="" class="card-floral fl-left-mid" />
+        <img src="hortensia.png" alt="" class="card-floral fl-right-bot" />
+
+        <div class="navy-card">
+          <h2 class="nc-title">INFO DE LA RECEPCIÓN</h2>
+          <p class="nc-subtitle">LA CELEBRACIÓN SE LLEVARÁ A CABO EL SÁBADO:</p>
+
+          <div class="nc-date-row" style="margin-bottom: 18px;">
+            <span class="nc-day-big">13</span>
+            <span class="nc-date-sep"></span>
+            <span class="nc-month-year">MARZO<br />2027</span>
+          </div>
+
+          <div style="display: flex; justify-content: center; gap: 32px; margin-bottom: 8px;">
+            <div>
+              <div class="nc-block-label">CEREMONIA</div>
+              <div style="font-size: 1.1rem; font-weight: 600;">3:30 p. m.</div>
+            </div>
+            <div>
+              <div class="nc-block-label">RECEPCIÓN</div>
+              <div style="font-size: 1.1rem; font-weight: 600;">5:00 p. m.</div>
+            </div>
+          </div>
+
+          <div class="countdown-grid">
+            <div class="count-box"><div id="days" class="count-num">00</div><div class="count-label">Días</div></div>
+            <div class="count-box"><div id="hours" class="count-num">00</div><div class="count-label">Horas</div></div>
+            <div class="count-box"><div id="minutes" class="count-num">00</div><div class="count-label">Min</div></div>
+            <div class="count-box"><div id="seconds" class="count-num">00</div><div class="count-label">Seg</div></div>
+          </div>
+
+          <div class="calendar-card">
+            <div class="calendar-header">Marzo 2027</div>
+            <div class="calendar-grid">
+              <div class="cal-day-name">Do</div><div class="cal-day-name">Lu</div><div class="cal-day-name">Ma</div>
+              <div class="cal-day-name">Mi</div><div class="cal-day-name">Ju</div><div class="cal-day-name">Vi</div><div class="cal-day-name">Sá</div>
+              <div></div>
+              <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div>
+              <div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div>
+              <div class="cal-day wedding-day">13</div>
+              <div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div>
+              <div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div>
+              <div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day">31</div>
+            </div>
+          </div>
+
+          <a class="add-cal-link" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Bismar+y+Nelly&dates=20270313T210000Z/20270314T013000Z&location=Roca+Jardin,+El+Zamorano,+Honduras&details=Ceremonia+y+Recepcion+de+la+boda+de+Bismar+Alvarenga+y+Nelly+Aguilar.">Añadir al Calendario</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📍 6. LUGAR -->
+  <section id="lugar">
+    <div class="container">
+      <h2 class="section-caps">DÓNDE CELEBRAREMOS</h2>
+      <div class="card-box">
+        <h3 class="place-name">Roca Jardín</h3>
+        <p class="place-address">El Zamorano, Francisco Morazán, Honduras<br />Llegada: 3:00 p. m. • Ceremonia: 3:30 p. m.</p>
+        <div class="btn-group">
+          <a class="btn-primary" href="https://maps.google.com/?q=Roca+Jardin+El+Zamorano+Honduras" target="_blank" rel="noopener">Ver en Google Maps</a>
+          <a class="btn-outline" href="https://waze.com/ul?q=Roca+Jardin+El+Zamorano+Honduras" target="_blank" rel="noopener">Abrir en Waze</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🕰️ 7. ITINERARIO -->
+  <section id="itinerario">
+    <div class="container">
+      <h2 class="section-caps">ITINERARIO DEL GRAN DÍA</h2>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-time">3:00 p. m.</div><div class="timeline-title">Llegada de Invitados</div><div class="timeline-desc">Bienvenida con música ambiental y acomodación para la ceremonia.</div></div>
+        <div class="timeline-item"><div class="timeline-time">3:30 p. m.</div><div class="timeline-title">Ceremonia Religiosa</div><div class="timeline-desc">Entrada del cortejo, votos matrimoniales y bendición pastoral.</div></div>
+        <div class="timeline-item"><div class="timeline-time">4:15 p. m.</div><div class="timeline-title">Sesión de Fotografías</div><div class="timeline-desc">Fotos con familia cercana, cortejo y traslado a la recepción.</div></div>
+        <div class="timeline-item"><div class="timeline-time">5:00 p. m.</div><div class="timeline-title">Recepción y Entrada de los Esposos</div><div class="timeline-desc">Bienvenida, agradecimiento y oración por los alimentos.</div></div>
+        <div class="timeline-item"><div class="timeline-time">5:30 p. m.</div><div class="timeline-title">Cena</div><div class="timeline-desc">Disfrutaremos juntos de una cena especial con música ambiental.</div></div>
+        <div class="timeline-item"><div class="timeline-time">6:30 p. m. — 7:30 p. m.</div><div class="timeline-title">Corte del Pastel y Despedida</div><div class="timeline-desc">Servicio del pastel, saludos, fotografías con invitados y cierre.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎁 8. CAJA DE REGALOS (7 MINI REGALOS + CONFETI + MODAL DE LUJO) -->
+  <section id="regalos" class="gift-section">
+    <div class="container">
+      <h2 class="section-caps">CAJA DE REGALOS</h2>
+
+      <div id="gift-stage" class="gift-stage" role="button" tabindex="0">
+        <div id="confetti-layer" class="confetti-layer"></div>
+        <span class="sparkle sp-1">✦</span>
+        <span class="sparkle sp-2">✦</span>
+
+        <img src="mini-regalo-1.png" alt="" class="mini-gift m1" onerror="this.style.display='none'" />
+        <img src="mini-regalo-2.png" alt="" class="mini-gift m2" onerror="this.style.display='none'" />
+        <img src="mini-regalo-3.png" alt="" class="mini-gift m3" onerror="this.style.display='none'" />
+        <img src="mini-regalo-4.png" alt="" class="mini-gift m4" onerror="this.style.display='none'" />
+        <img src="mini-regalo-5.png" alt="" class="mini-gift m5" onerror="this.style.display='none'" />
+        <img src="mini-regalo-6.png" alt="" class="mini-gift m6" onerror="this.style.display='none'" />
+        <img src="mini-regalo-7.png" alt="" class="mini-gift m7" onerror="this.style.display='none'" />
+
+        <img src="caja-regalo.png" alt="Caja de Regalos" class="main-gift-box" />
+      </div>
+
+      <p class="gift-tap-hint">Toca para abrir</p>
+      <p class="gift-phrase">Su presencia será el mejor regalo que podríamos recibir.</p>
+    </div>
+  </section>
+
+  <!-- 🪟 MODAL DE LUJO DE LAS 4 CUENTAS + COFRE -->
+  <div id="gift-modal-backdrop" class="modal-backdrop">
+    <div class="gift-modal">
+      <div class="modal-header">
+        <h3>CAJA DE REGALOS</h3>
+        <p>Si nace en tu corazón bendecir nuestro nuevo hogar</p>
+        <button id="close-gift-modal" class="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="banks-grid">
+          <!-- ✏️ AQUÍ CAMBIAS LOS DATOS DE BAC -->
+          <div class="bank-card">
+            <div class="bank-top">
+              <div class="bank-badge badge-bac">BAC</div>
+              <div>
+                <div class="bank-name">BAC Credomatic</div>
+                <div class="bank-type">Ahorro en Lempiras</div>
+              </div>
+            </div>
+            <p class="bank-holder"><strong>Titular:</strong> Bismar Alvarenga</p>
+            <div class="account-box">
+              <span class="account-num">7412-3456-7890</span>
+              <button class="copy-btn" onclick="copiarCuenta('741234567890', this)">Copiar</button>
+            </div>
+          </div>
+
+          <!-- ✏️ AQUÍ CAMBIAS LOS DATOS DE BANCO ATLÁNTIDA -->
+          <div class="bank-card">
+            <div class="bank-top">
+              <div class="bank-badge badge-atl">BA</div>
+              <div>
+                <div class="bank-name">Banco Atlántida</div>
+                <div class="bank-type">Ahorro en Lempiras</div>
+              </div>
+            </div>
+            <p class="bank-holder"><strong>Titular:</strong> Nelly Aguilar</p>
+            <div class="account-box">
+              <span class="account-num">1102-9876-5432</span>
+              <button class="copy-btn" onclick="copiarCuenta('110298765432', this)">Copiar</button>
+            </div>
+          </div>
+
+          <!-- ✏️ AQUÍ CAMBIAS LOS DATOS DE BANCO DE OCCIDENTE -->
+          <div class="bank-card">
+            <div class="bank-top">
+              <div class="bank-badge badge-occ">BO</div>
+              <div>
+                <div class="bank-name">Banco de Occidente</div>
+                <div class="bank-type">Ahorro en Lempiras</div>
+              </div>
+            </div>
+            <p class="bank-holder"><strong>Titular:</strong> Bismar Alvarenga</p>
+            <div class="account-box">
+              <span class="account-num">21-405-001234-5</span>
+              <button class="copy-btn" onclick="copiarCuenta('214050012345', this)">Copiar</button>
+            </div>
+          </div>
+
+          <!-- ✏️ AQUÍ CAMBIAS LOS DATOS DE FICOHSA -->
+          <div class="bank-card">
+            <div class="bank-top">
+              <div class="bank-badge badge-fic">BF</div>
+              <div>
+                <div class="bank-name">Banco Ficohsa</div>
+                <div class="bank-type">Ahorro en Lempiras</div>
+              </div>
+            </div>
+            <p class="bank-holder"><strong>Titular:</strong> Nelly Aguilar</p>
+            <div class="account-box">
+              <span class="account-num">2000-1234-5678</span>
+              <button class="copy-btn" onclick="copiarCuenta('200012345678', this)">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chest-note">
+          ✦ <strong>Cofre en la recepción:</strong> El día de nuestra boda también contaremos con un cofre especial en el salón para quienes deseen dejar su detalle en efectivo. ¡Gracias por tu amor y bendición! ✦
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ 9. SECCIÓN PROTAGONISTA DE CONFIRMACIÓN (RSVP) -->
+  <section id="confirmar">
+    <div class="container">
+      <h2 class="section-caps">CONFIRMA TU ASISTENCIA</h2>
+      <div class="rsvp-card">
+        <div class="rsvp-deadline">Favor confirmar a más tardar el <strong>13 de febrero de 2027</strong></div>
+        <form id="rsvp-form">
+          <div class="form-group"><label for="guest-name-input">Nombre del invitado / Familia</label><input type="text" id="guest-name-input" class="form-control" required placeholder="Escribe tu nombre completo" /></div>
+          <div class="form-group">
+            <label for="attendance-select">¿Nos acompañarás en este día especial?</label>
+            <select id="attendance-select" class="form-control" required>
+              <option value="Sí, asistiré">Sí, con mucho gusto ahí estaré</option>
+              <option value="No podré asistir">Lamentablemente no podré asistir</option>
+            </select>
+          </div>
+          <div id="spots-fields" class="form-row">
+            <div class="form-group"><label for="adults-select">Adultos que asisten</label><select id="adults-select" class="form-control"></select></div>
+            <div class="form-group" id="kids-group"><label for="kids-select">Niños que asisten</label><select id="kids-select" class="form-control"></select></div>
+          </div>
+          <div class="form-group"><label for="message-input">Mensaje o buenos deseos para Bismar & Nelly (Opcional)</label><textarea id="message-input" class="form-control" rows="3" placeholder="Déjanos unas palabras bonitas..."></textarea></div>
+          <button type="submit" id="submit-btn" class="submit-btn">Enviar Confirmación</button>
+          <p id="rsvp-status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-names">Bismar &amp; Nelly</div>
+    <p>13 de Marzo, 2027 • Roca Jardín, El Zamorano</p>
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "AQUI_VA_TU_ENLACE_DE_GOOGLE_SHEETS";
+
+    const INVITADOS = {
+      "1":  { nombre: "Erika Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "2":  { nombre: "Patricia Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "3":  { nombre: "René Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "4":  { nombre: "Joel Salgado", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "5":  { nombre: "Elizabeth Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "6":  { nombre: "Abigail e Isabella Lanza", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "7":  { nombre: "Anarely Zavala", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "8":  { nombre: "Familia Aguilar Romero", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "9":  { nombre: "Mendel Aguilar", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "10": { nombre: "Lucy Ramirez", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "11": { nombre: "Silvia García", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "12": { nombre: "Sarahí Torres", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "13": { nombre: "Diego Amaya", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "14": { nombre: "Familia Alvarenga Rodríguez", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "15": { nombre: "Ninsi Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "16": { nombre: "Familia Alvarenga Escoto", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niñas)" },
+      "17": { nombre: "Oscar Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "18": { nombre: "Familia Alvarenga Galo", adultos: 3, ninos: 1, detalle: "4 lugares reservados (3 adultos y 1 niña)" },
+      "19": { nombre: "Erly Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "20": { nombre: "Evarísta Zelaya", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "21": { nombre: "Ada Barrientos", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "22": { nombre: "Marcia Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "23": { nombre: "Marcia Osorio", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "24": { nombre: "Familia Alvarenga Canales", adultos: 2, ninos: 3, detalle: "5 lugares reservados (2 adultos y 3 niñas)" },
+      "25": { nombre: "Familia Banegas Corrales", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "26": { nombre: "Inés Martínez", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "27": { nombre: "Felicita Barrientos", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "28": { nombre: "David Palma", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "29": { nombre: "Kevin Mayles", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "30": { nombre: "Kevin Reyes", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "31": { nombre: "Eivin Moreno", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "32": { nombre: "Matrimonio Madrid Alvarado", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "33": { nombre: "Familia Madrid Mendez", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niñas)" },
+      "34": { nombre: "Familia Ochoa Avila", adultos: 4, ninos: 0, detalle: "4 lugares reservados (4 adultos)" },
+      "35": { nombre: "Familia Cáceres Urbina", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niños)" },
+      "36": { nombre: "Nahum Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "37": { nombre: "Remberto Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "38": { nombre: "Familia Arias Flores", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niños)" }
+    };
+
+    // 1. Partículas en el fondo azul de apertura
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeCanvas); resizeCanvas();
+    for (let i = 0; i < 36; i++) {
+      particles.push({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: Math.random() * 7 + 5, speedY: Math.random() * 0.55 + 0.2,
+        speedX: (Math.random() - 0.5) * 0.35, opacity: Math.random() * 0.55 + 0.25,
+        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.015,
+        symbol: Math.random() > 0.4 ? "❄" : "✿"
+      });
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.y += p.speedY; p.x += p.speedX; p.angle += p.spin;
+        if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
+        if (p.x > canvas.width + 20) p.x = -20;
+        if (p.x < -20) p.x = canvas.width + 20;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
+        ctx.globalAlpha = p.opacity; ctx.fillStyle = "#b8cce8";
+        ctx.font = `${p.size}px serif`; ctx.fillText(p.symbol, -p.size / 2, p.size / 2);
+        ctx.restore();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 2. Personalización por ?id=
+    const params = new URLSearchParams(window.location.search);
+    const guestId = params.get("id");
+    const guest = INVITADOS[guestId];
+    const adultsSelect = document.getElementById("adults-select");
+    const kidsSelect = document.getElementById("kids-select");
+    const kidsGroup = document.getElementById("kids-group");
+    const nameInput = document.getElementById("guest-name-input");
+
+    function fillSelect(selectEl, max, defaultVal) {
+      selectEl.innerHTML = "";
+      for (let i = 0; i <= max; i++) {
+        const opt = document.createElement("option");
+        opt.value = i; opt.textContent = i;
+        if (i === defaultVal) opt.selected = true;
+        selectEl.appendChild(opt);
+      }
+    }
+
+    if (guest) {
+      document.getElementById("envelope-guest-name").textContent = guest.nombre;
+      document.getElementById("hero-guest-name").textContent = guest.nombre;
+      document.getElementById("hero-guest-spots").textContent = guest.detalle;
+      nameInput.value = guest.nombre; nameInput.readOnly = true;
+      fillSelect(adultsSelect, guest.adultos, guest.adultos);
+      if (guest.ninos > 0) fillSelect(kidsSelect, guest.ninos, guest.ninos);
+      else { fillSelect(kidsSelect, 0, 0); kidsGroup.style.display = "none"; }
+    } else {
+      fillSelect(adultsSelect, 5, 1); fillSelect(kidsSelect, 4, 0);
+    }
+
+    // 3. Abrir portada + música
+    const envelopeScreen = document.getElementById("envelope-screen");
+    const music = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+    document.getElementById("open-envelope-btn").addEventListener("click", () => {
+      envelopeScreen.classList.add("opening");
+      musicBtn.classList.add("playing");
+      music.play().catch(() => {});
+      setTimeout(() => { envelopeScreen.classList.add("hidden"); document.body.classList.remove("locked"); }, 750);
+    });
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) { musicBtn.classList.add("playing"); music.play().catch(() => {}); }
+      else { music.pause(); musicBtn.classList.remove("playing"); }
+    });
+
+    // 4. Carrusel 3D de 6 fotos + Soporte táctil (swipe) para celular
+    const slides = Array.from(document.querySelectorAll(".carousel-slide"));
+    const dotsContainer = document.getElementById("carousel-dots");
+    const carouselStage = document.getElementById("carousel-stage");
+    let currentSlide = 0;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.className = "carousel-dot";
+      dot.addEventListener("click", () => { currentSlide = idx; renderCarousel(); });
+      dotsContainer.appendChild(dot);
+    });
+    const dots = Array.from(document.querySelectorAll(".carousel-dot"));
+
+    function renderCarousel() {
+      const total = slides.length;
+      const step = window.innerWidth < 520 ? 115 : 145;
+      slides.forEach((slide, i) => {
+        let offset = i - currentSlide;
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+        const abs = Math.abs(offset);
+        slide.style.transform = `translateX(${offset * step}px) scale(${1 - abs * 0.16})`;
+        slide.style.zIndex = 10 - abs;
+        slide.style.opacity = abs > 2 ? 0 : 1 - abs * 0.28;
+        slide.style.filter = abs === 0 ? "none" : "brightness(0.88)";
+      });
+      dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+    }
+
+    document.getElementById("car-prev").addEventListener("click", () => { currentSlide = (currentSlide - 1 + slides.length) % slides.length; renderCarousel(); });
+    document.getElementById("car-next").addEventListener("click", () => { currentSlide = (currentSlide + 1) % slides.length; renderCarousel(); });
+    slides.forEach((s, i) => s.addEventListener("click", () => { currentSlide = i; renderCarousel(); }));
+    window.addEventListener("resize", renderCarousel);
+
+    let touchStartX = 0;
+    carouselStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    carouselStage.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (diff < -40) { currentSlide = (currentSlide + 1) % slides.length; renderCarousel(); }
+      if (diff > 40) { currentSlide = (currentSlide - 1 + slides.length) % slides.length; renderCarousel(); }
+    }, { passive: true });
+
+    renderCarousel();
+    setInterval(() => { currentSlide = (currentSlide + 1) % slides.length; renderCarousel(); }, 4500);
+
+    // 5. Cuenta regresiva
+    const weddingDate = new Date("2027-03-13T15:00:00-06:00").getTime();
+    function updateCountdown() {
+      const diff = weddingDate - new Date().getTime();
+      if (diff <= 0) return;
+      document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown(); setInterval(updateCountdown, 1000);
+
+    // 6. Caja de Regalos + Confeti + Modal
+    const giftStage = document.getElementById("gift-stage");
+    const confettiLayer = document.getElementById("confetti-layer");
+    const giftModalBackdrop = document.getElementById("gift-modal-backdrop");
+    const closeGiftModal = document.getElementById("close-gift-modal");
+    const confettiColors = ["#c8a86b", "#22c55e", "#ec4899", "#a855f7", "#1e3a8a", "#eab308"];
+
+    function lanzarConfeti() {
+      for (let i = 0; i < 14; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        piece.style.setProperty("--tx", `${(Math.random() - 0.5) * 190}px`);
+        piece.style.setProperty("--ty", `${-60 - Math.random() * 100}px`);
+        piece.style.setProperty("--rot", `${(Math.random() - 0.5) * 360}deg`);
+        confettiLayer.appendChild(piece);
+        setTimeout(() => piece.remove(), 950);
+      }
+    }
+    giftStage.addEventListener("mouseenter", lanzarConfeti);
+    giftStage.addEventListener("click", () => { lanzarConfeti(); giftModalBackdrop.classList.add("open"); });
+    closeGiftModal.addEventListener("click", () => giftModalBackdrop.classList.remove("open"));
+    giftModalBackdrop.addEventListener("click", (e) => { if (e.target === giftModalBackdrop) giftModalBackdrop.classList.remove("open"); });
+
+    function copiarCuenta(numero, boton) {
+      navigator.clipboard.writeText(numero).then(() => {
+        const original = boton.textContent;
+        boton.textContent = "¡Copiado!";
+        setTimeout(() => (boton.textContent = original), 1800);
+      });
+    }
+
+    // 7. Formulario RSVP
+    const attendanceSelect = document.getElementById("attendance-select");
+    const spotsFields = document.getElementById("spots-fields");
+    attendanceSelect.addEventListener("change", () => {
+      spotsFields.style.display = attendanceSelect.value.startsWith("Sí") ? "grid" : "none";
+    });
+    const form = document.getElementById("rsvp-form");
+    const statusEl = document.getElementById("rsvp-status");
+    const submitBtn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      statusEl.style.color = "#0e2a5c";
+      statusEl.textContent = "Enviando tu confirmación...";
+      const payload = {
+        id: guestId || "General", nombre: nameInput.value,
+        asistencia: attendanceSelect.value,
+        adultos: attendanceSelect.value.startsWith("Sí") ? adultsSelect.value : 0,
+        ninos: attendanceSelect.value.startsWith("Sí") ? kidsSelect.value : 0,
+        mensaje: document.getElementById("message-input").value
+      };
+      if (SCRIPT_URL === "AQUI_VA_TU_ENLACE_DE_GOOGLE_SHEETS") {
+        setTimeout(() => {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "¡Modo prueba exitoso! Cuando conectemos Google Sheets, esto se guardará automáticamente.";
+          submitBtn.disabled = false;
+        }, 600);
+        return;
+      }
+      try {
+        await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        statusEl.style.color = "#15803d";
+        statusEl.textContent = "¡Gracias! Tu confirmación ha sido registrada con éxito.";
+        form.reset();
+      } catch (err) {
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = "Hubo un problema al enviar. Intenta de nuevo por favor.";
+      } finally { submitBtn.disabled = false; }
+    });
+  </script>
+</body>
+</html>
