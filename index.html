@@ -708,10 +708,10 @@
                 <div class="bank-type">Ahorro en Lempiras</div>
               </div>
             </div>
-            <p class="bank-holder"><strong>Titular:</strong> Bismar Alvarenga</p>
+            <p class="bank-holder"><strong>Titular:</strong> Nelly Aguilar </p>
             <div class="account-box">
-              <span class="account-num">7412-3456-7890</span>
-              <button class="copy-btn" onclick="copiarCuenta('741234567890', this)">Copiar</button>
+              <span class="account-num">754-457-291</span>
+              <button class="copy-btn" onclick="copiarCuenta('754457291', this)">Copiar</button>
             </div>
           </div>
 
@@ -724,10 +724,10 @@
                 <div class="bank-type">Ahorro en Lempiras</div>
               </div>
             </div>
-            <p class="bank-holder"><strong>Titular:</strong> Nelly Aguilar</p>
+            <p class="bank-holder"><strong>Titular:</strong> Bismar Alvarenga </p>
             <div class="account-box">
-              <span class="account-num">1102-9876-5432</span>
-              <button class="copy-btn" onclick="copiarCuenta('110298765432', this)">Copiar</button>
+              <span class="account-num">11420274620</span>
+              <button class="copy-btn" onclick="copiarCuenta('11420274620', this)">Copiar</button>
             </div>
           </div>
 
@@ -740,26 +740,26 @@
                 <div class="bank-type">Ahorro en Lempiras</div>
               </div>
             </div>
-            <p class="bank-holder"><strong>Titular:</strong> Bismar Alvarenga</p>
+            <p class="bank-holder"><strong>Titular:</strong> Nelly Aguilar</p>
             <div class="account-box">
-              <span class="account-num">21-405-001234-5</span>
-              <button class="copy-btn" onclick="copiarCuenta('214050012345', this)">Copiar</button>
+              <span class="account-num">214260231137</span>
+              <button class="copy-btn" onclick="copiarCuenta('214260231137', this)">Copiar</button>
             </div>
           </div>
 
-          <!-- ✏️ AQUÍ CAMBIAS LOS DATOS DE FICOHSA -->
+          <!-- ✏️ AQUÍ CAMBIAS LOS DATOS DE Davivienda -->
           <div class="bank-card">
             <div class="bank-top">
-              <div class="bank-badge badge-fic">BF</div>
+              <div class="bank-badge badge-fic">BD</div>
               <div>
                 <div class="bank-name">Banco Ficohsa</div>
                 <div class="bank-type">Ahorro en Lempiras</div>
               </div>
             </div>
-            <p class="bank-holder"><strong>Titular:</strong> Nelly Aguilar</p>
+            <p class="bank-holder"><strong>Titular:</strong> Bismar Alvarenga</p>
             <div class="account-box">
-              <span class="account-num">2000-1234-5678</span>
-              <button class="copy-btn" onclick="copiarCuenta('200012345678', this)">Copiar</button>
+              <span class="account-num">1781471787</span>
+              <button class="copy-btn" onclick="copiarCuenta('1781471787', this)">Copiar</button>
             </div>
           </div>
         </div>
@@ -802,11 +802,13 @@
     <div class="footer-names">Bismar &amp; Nelly</div>
     <p>13 de Marzo, 2027 • Roca Jardín, El Zamorano</p>
   </footer>
-
+    /* ===================================================================== */
+    /* Enlace del excel     y lista de invitados     */
+    /* ===================================================================== */
   <script>
-    const SCRIPT_URL = "AQUI_VA_TU_ENLACE_DE_GOOGLE_SHEETS";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLM5UEdkQIEeDqGXUDns3xqlBPMN--fsWv_bDElxyPO6JCfI65M4M0aQJWWH8hoJRghQ/exec";
 
-    const INVITADOS = {
+        const INVITADOS = {
       "1":  { nombre: "Erika Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
       "2":  { nombre: "Patricia Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
       "3":  { nombre: "René Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
@@ -818,34 +820,45 @@
       "9":  { nombre: "Mendel Aguilar", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
       "10": { nombre: "Lucy Ramirez", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
       "11": { nombre: "Silvia García", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "12": { nombre: "Sarahí Torres", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "12": { nombre: "Sarahí Ramires", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
       "13": { nombre: "Diego Amaya", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "14": { nombre: "Familia Alvarenga Rodríguez", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
-      "15": { nombre: "Ninsi Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "16": { nombre: "Familia Alvarenga Escoto", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niñas)" },
-      "17": { nombre: "Oscar Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "18": { nombre: "Familia Alvarenga Galo", adultos: 3, ninos: 1, detalle: "4 lugares reservados (3 adultos y 1 niña)" },
-      "19": { nombre: "Erly Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "20": { nombre: "Evarísta Zelaya", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "21": { nombre: "Ada Barrientos", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "22": { nombre: "Marcia Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "23": { nombre: "Marcia Osorio", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "24": { nombre: "Familia Alvarenga Canales", adultos: 2, ninos: 3, detalle: "5 lugares reservados (2 adultos y 3 niñas)" },
-      "25": { nombre: "Familia Banegas Corrales", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
-      "26": { nombre: "Inés Martínez", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "27": { nombre: "Felicita Barrientos", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "28": { nombre: "David Palma", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "29": { nombre: "Kevin Mayles", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "30": { nombre: "Kevin Reyes", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "31": { nombre: "Eivin Moreno", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "32": { nombre: "Matrimonio Madrid Alvarado", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
-      "33": { nombre: "Familia Madrid Mendez", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niñas)" },
-      "34": { nombre: "Familia Ochoa Avila", adultos: 4, ninos: 0, detalle: "4 lugares reservados (4 adultos)" },
-      "35": { nombre: "Familia Cáceres Urbina", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niños)" },
-      "36": { nombre: "Nahum Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "37": { nombre: "Remberto Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
-      "38": { nombre: "Familia Arias Flores", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niños)" }
+      "14": { nombre: "Melody Ferrera", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "15": { nombre: "Anahí Flores", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "16": { nombre: "Familia Arias Flores", adultos: 2, ninos: 1, detalle: "3 lugares reservados (2 adultos y 1 niño)" },
+      "17": { nombre: "Familia Alvarenga Rodríguez", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "18": { nombre: "Ninsi Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "19": { nombre: "Familia Alvarenga Escoto", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niñas)" },
+      "20": { nombre: "Oscar Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "21": { nombre: "Familia Alvarenga Galo", adultos: 3, ninos: 1, detalle: "4 lugares reservados (3 adultos y 1 niña)" },
+      "22": { nombre: "Erly Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "23": { nombre: "Evarísta Zelaya", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "24": { nombre: "Ada Barrientos", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "25": { nombre: "Marcia Alvarenga", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "26": { nombre: "Marcia Osorio", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "27": { nombre: "Familia Alvarenga Canales", adultos: 2, ninos: 3, detalle: "5 lugares reservados (2 adultos y 3 niñas)" },
+      "28": { nombre: "Familia Banegas Corrales", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "29": { nombre: "Inés Martínez", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "30": { nombre: "Felicita Barrientos", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "31": { nombre: "David Palma", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "32": { nombre: "Kevin Mayles", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "33": { nombre: "Kevin Reyes", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "34": { nombre: "Eivin Moreno", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "35": { nombre: "Familia Videa Mejia", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "36": { nombre: "Matrimonio Madrid Alvarado", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "37": { nombre: "Karolina Nelson", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "38": { nombre: "Familia Madrid Mendez", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niñas)" },
+      "39": { nombre: "Patricia Chinchilla", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "40": { nombre: "Familia Ochoa Avila", adultos: 4, ninos: 0, detalle: "4 lugares reservados (4 adultos)" },
+      "41": { nombre: "Familia Cáceres Urbina", adultos: 2, ninos: 2, detalle: "4 lugares reservados (2 adultos y 2 niños)" },
+      "42": { nombre: "Nahum Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "43": { nombre: "Remberto Romero", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      // ===== USUARIOS DE PRUEBA (PUEDES BORRARLOS CUANDO TERMINES DE PROBAR) =====
+      "44": { nombre: "Prueba Carlos Alberto Mendoza", adultos: 1, ninos: 0, detalle: "1 lugar reservado" },
+      "45": { nombre: "Prueba Fam Valenzuela y Morales", adultos: 2, ninos: 0, detalle: "2 lugares reservados" },
+      "46": { nombre: "Prueba Familia Ramírez", adultos: 2, ninos: 1, detalle: "3 lugares reservados (2 adultos y 1 niña)" },
+      "47": { nombre: "Prueba Familia Castillo", adultos: 3, ninos: 2, detalle: "5 lugares reservados (3 adultos y 2 niños)" }
     };
+
 
     // 1. Partículas en el fondo azul de apertura
     const canvas = document.getElementById("particles-canvas");
